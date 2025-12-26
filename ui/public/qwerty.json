@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "base": ["Esc", "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "i-heroicons-backspace", "i-heroicons-trash"],
+      "shift": ["Esc", "~", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "+", "i-heroicons-backspace", "i-heroicons-trash"]
+    },
+    {
+      "base": ["i-heroicons-arrows-right-left", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\", "i-heroicons-chevron-double-up"],
+      "shift": ["i-heroicons-arrows-right-left", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "{", "}", "|", "i-heroicons-chevron-double-up"],
+      "alt": ["i-heroicons-arrows-right-left", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "«", "»", "\\", "i-heroicons-chevron-double-up"]
+    },
+    {
+      "base": ["i-heroicons-lock-open", "a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'", "i-heroicons-arrow-turn-down-left", "i-heroicons-chevron-up"],
+      "shift": ["i-heroicons-lock-open", "A", "S", "D", "F", "G", "H", "J", "K", "L", ":", "\"", "i-heroicons-arrow-turn-down-left", "i-heroicons-chevron-up"]
+    },
+    {
+      "base": ["i-heroicons-arrow-up", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "i-heroicons-arrow-up", "i-heroicons-chevron-down"],
+      "shift": ["i-heroicons-arrow-up", "Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", "i-heroicons-arrow-up", "i-heroicons-chevron-down"]
+    },
+    {
+      "base": ["Ctrl", "i-heroicons-home", "Alt", " ", "Alt Gr", "i-heroicons-home", "i-heroicons-bars-3", "Ctrl", "i-heroicons-chevron-double-down"]
+    }
+  ]
+}
