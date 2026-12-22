@@ -1,3 +1,3 @@
 <template>
-  <Keyboard />
+  <OnScreenKeyboard />
 </template>

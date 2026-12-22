@@ -16,3 +16,29 @@
   --color-green-900: #0A5331;
   --color-green-950: #052E16;
 }
+
+/* Opacity is applied here when the platform cannot do it natively (the window is transparent). */
+#__nuxt {
+  opacity: var(--osk-opacity, 1);
+}
+
+/* Overlay mode: the window has no frame, so draw the page as a rounded panel. */
+html.osk-overlay,
+html.osk-overlay body {
+  background: transparent;
+  overflow: hidden;
+}
+
+html.osk-overlay #__nuxt {
+  min-height: 100vh;
+  border-radius: 12px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  overflow: hidden;
+}
+
+/* Minimized: only the round button is visible. */
+html.osk-overlay.osk-collapsed #__nuxt {
+  background: transparent;
+  border: none;
+}

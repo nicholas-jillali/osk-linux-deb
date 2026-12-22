@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 
 export const useKeyboard = () => {
   /**
-   * Save the currently focused window (for Linux)
+   * Remember which window should receive keystrokes (Linux/X11).
    */
   const saveFocusedWindow = async () => {
     try {
@@ -13,42 +13,32 @@ export const useKeyboard = () => {
   }
 
   /**
-   * Send a single character or string to the focused application
+   * Type a character or string into the focused application,
+   * optionally with modifiers held (e.g. ['control'] for Ctrl+C).
    */
-  const sendKey = async (key: string) => {
+  const sendKey = async (key: string, modifiers: string[] = []) => {
     try {
-      await invoke('send_key', { key })
+      await invoke('send_key', { key, modifiers })
     } catch (error) {
       console.error('Error sending key:', error)
     }
   }
 
   /**
-   * Send a special key (Enter, Backspace, etc.)
+   * Send a named special key (enter, backspace, home, ...),
+   * optionally with modifiers held (e.g. ['shift'] for Shift+Tab).
    */
-  const sendSpecialKey = async (keyType: string) => {
+  const sendSpecialKey = async (keyType: string, modifiers: string[] = []) => {
     try {
-      await invoke('send_special_key', { keyType })
+      await invoke('send_special_key', { keyType, modifiers })
     } catch (error) {
       console.error('Error sending special key:', error)
-    }
-  }
-
-  /**
-   * Send a key combination (e.g., Ctrl+C, Shift+A)
-   */
-  const sendKeyCombination = async (modifiers: string[], key: string) => {
-    try {
-      await invoke('send_key_combination', { modifiers, key })
-    } catch (error) {
-      console.error('Error sending key combination:', error)
     }
   }
 
   return {
     sendKey,
     sendSpecialKey,
-    sendKeyCombination,
     saveFocusedWindow
   }
 }

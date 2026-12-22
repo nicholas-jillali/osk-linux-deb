@@ -5,14 +5,14 @@ export default defineNuxtConfig({
     '@nuxt/ui'
   ],
 
+  // Disable SSR for Tauri
+  ssr: false,
+
   devtools: {
     enabled: true
   },
 
   css: ['~/assets/css/main.css'],
-
-  // Disable SSR for Tauri
-  ssr: false,
 
   routeRules: {
     '/': { prerender: true }

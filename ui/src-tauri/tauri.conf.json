@@ -14,17 +14,18 @@
       {
         "title": "On-Screen Keyboard",
         "width": 790,
-        "minWidth": 790,
         "height": 290,
-        "minHeight": 290,
         "resizable": false,
         "fullscreen": false,
         "minimizable": true,
         "skipTaskbar": false,
         "decorations": true,
         "transparent": true,
-        "focus": false,
-        "acceptFirstMouse": true
+        "acceptFirstMouse": true,
+        "label": "main",
+        "alwaysOnTop": true,
+        "focusable": false,
+        "visible": false
       }
     ],
     "security": {
@@ -40,6 +41,15 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "libxdo3"
+        ]
+      }
+    },
+    "category": "Utility",
+    "shortDescription": "On-screen keyboard"
   }
 }
