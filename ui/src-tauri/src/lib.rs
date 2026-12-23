@@ -335,9 +335,33 @@ fn quit(app: tauri::AppHandle) {
     app.exit(0);
 }
 
+/// Another launch (e.g. from the app icon) while we are running: bring the
+/// existing keyboard back instead of opening a second one.
+fn restore_existing(app: &tauri::AppHandle) {
+    use tauri::Emitter;
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    #[cfg(target_os = "linux")]
+    if overlay::is_enabled() {
+        // The minimized state lives in the page; it un-collapses itself.
+        if let Err(e) = window.emit("osk-restore", ()) {
+            log::warn!("could not ask the keyboard to restore: {e}");
+        }
+        return;
+    }
+    let _ = window.unminimize();
+    let _ = window.show();
+    let _ = window.set_always_on_top(true);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Must be registered first so a second launch exits before doing anything.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            restore_existing(app)
+        }))
         .manage(Injector::spawn())
         .setup(|app| {
             if cfg!(debug_assertions) {

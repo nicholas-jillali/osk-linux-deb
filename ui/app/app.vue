@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { invoke } from '@tauri-apps/api/core'
+import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 
 useHead({
   title: 'On-Screen Keyboard',
@@ -57,6 +58,8 @@ watch(opacity, (newOpacity) => {
   applyOpacity(newOpacity)
 })
 
+let unlistenRestore: UnlistenFn | null = null
+
 onMounted(async () => {
   try {
     isOverlay.value = (await invoke<string>('window_mode')) === 'overlay'
@@ -74,7 +77,14 @@ onMounted(async () => {
       setTimeout(() => invoke('move_window_to', { x, y }).catch(() => {}), 150)
     }
   }
+
+  // Launching the app again while it runs restores this keyboard instead.
+  unlistenRestore = await listen('osk-restore', () => {
+    if (collapsed.value) setCollapsed(false)
+  }).catch(() => null)
 })
+
+onBeforeUnmount(() => unlistenRestore?.())
 
 // --- Dragging the overlay (by its header, or the minimized button) ---
 let drag: { pointerX: number, pointerY: number, windowX: number, windowY: number } | null = null
